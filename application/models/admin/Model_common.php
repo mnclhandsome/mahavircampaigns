@@ -76,6 +76,10 @@ class Model_common extends CI_Model
 
     function show_car_leads() 
     {
+        if (!$this->db->field_exists('utm_source', 'test_drive_enquiries')) {
+            $this->db->query("ALTER TABLE `test_drive_enquiries` ADD `utm_source` VARCHAR(255) NULL DEFAULT NULL");
+        }
+
         $sql = "SELECT * 
                 FROM test_drive_enquiries
                 ORDER BY id DESC";

@@ -16,7 +16,7 @@ if(isset($_GET['export_csv'])) {
     fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
     
     // Add headers
-    fputcsv($output, array('SL', 'Model', 'Name', 'Email', 'Mobile', 'City', 'Enquired On'));
+    fputcsv($output, array('SL', 'Model', 'Name', 'Email', 'Mobile', 'City', 'UTM Source', 'Enquired On'));
     
     // Add all data (not just current page)
     $i = 0;
@@ -29,6 +29,7 @@ if(isset($_GET['export_csv'])) {
             $row['email'],
             $row['mobile'],
             $row['city'],
+            !empty($row['utm_source']) ? $row['utm_source'] : '',
             date('d-m-Y', strtotime($row['created_at']))
         ));
     }
@@ -83,6 +84,7 @@ if(isset($_GET['export_csv'])) {
                                 <th>Email</th>
                                 <th>Mobile</th>
                                 <th>City</th>
+                                <th>UTM Source</th>
                                 <th>Enquired On</th>
                             </tr>
                         </thead>
@@ -99,6 +101,7 @@ if(isset($_GET['export_csv'])) {
                                     <td><?php echo htmlspecialchars($row['email']);?></td>
                                     <td><?php echo htmlspecialchars($row['mobile']);?></td>
                                     <td><?php echo htmlspecialchars($row['city']);?></td>
+                                    <td><?php echo !empty($row['utm_source']) ? htmlspecialchars($row['utm_source']) : '-'; ?></td>
                                     <td><?php echo date('d-m-Y', strtotime($row['created_at']));?></td>
                                 </tr>
                                 <?php
