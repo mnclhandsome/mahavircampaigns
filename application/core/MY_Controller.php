@@ -20,5 +20,21 @@ class MY_Controller extends CI_Controller
 	       	define($row['lang_string'], $row['lang_string_value']);
 	    }
 
+		$utm_source = $this->input->get('utm_source', true);
+		if ($utm_source !== null && $utm_source !== '') {
+			$utm_source = mahavir_sanitize_utm_source($utm_source);
+			if ($utm_source !== '') {
+				$this->session->set_userdata('utm_source', $utm_source);
+				$this->input->set_cookie(array(
+					'name'   => 'mahavir_utm_source',
+					'value'  => $utm_source,
+					'expire' => 60 * 60 * 24 * 30,
+					'path'   => '/',
+					'secure' => is_https(),
+					'httponly' => false
+				));
+			}
+		}
+
     }
 }

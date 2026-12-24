@@ -12,6 +12,7 @@ $success_message = '';
     <!-- Meta Tags -->
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <?php $this->load->view('view_consent_default'); ?>
 
     <?php
     $CI =& get_instance();
@@ -205,6 +206,7 @@ $success_message = '';
     <link rel="stylesheet" href="<?php echo base_url(); ?>public/css/style.css">
     <link rel="stylesheet" href="<?php echo base_url(); ?>public/css/spacing.css">
     <link rel="stylesheet" href="<?php echo base_url(); ?>public/css/responsive.css">
+    <link rel="stylesheet" href="<?php echo base_url(); ?>public/css/cookie-consent.css">
 
     <?php if($_SESSION['sess_layout_direction'] == 'Right'): ?>
     <link rel="stylesheet" href="<?php echo base_url(); ?>public/css/rtl.css">

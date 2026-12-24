@@ -1,0 +1,231 @@
+#mahavir-cookie-banner,
+#mahavir-cookie-preferences {
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+#mahavir-cookie-banner *,
+#mahavir-cookie-preferences * {
+    box-sizing: border-box;
+}
+
+#mahavir-cookie-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100000;
+    display: none;
+    background: #fff7a8;
+    color: #1a1a1a;
+    border-top: 1px solid #e6d86a;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+    padding: 14px 18px;
+}
+
+#mahavir-cookie-banner.is-visible {
+    display: block;
+}
+
+.mahavir-cookie-banner-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.mahavir-cookie-banner-text {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #1a1a1a;
+}
+
+.mahavir-cookie-banner-text a {
+    color: #0E3A2F;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.mahavir-cookie-banner-actions {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.mahavir-cookie-btn {
+    appearance: none;
+    border: 1px solid #0E3A2F;
+    background: #fff;
+    color: #0E3A2F;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mahavir-cookie-btn:hover,
+.mahavir-cookie-btn:focus {
+    outline: none;
+    background: #0E3A2F;
+    color: #fff;
+}
+
+.mahavir-cookie-btn-primary {
+    background: #78FAAE;
+    border-color: #78FAAE;
+    color: #0E3A2F;
+}
+
+.mahavir-cookie-btn-primary:hover,
+.mahavir-cookie-btn-primary:focus {
+    background: #0E3A2F;
+    border-color: #0E3A2F;
+    color: #fff;
+}
+
+#mahavir-cookie-preferences {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(14, 58, 47, 0.55);
+}
+
+#mahavir-cookie-preferences.is-visible {
+    display: flex;
+}
+
+.mahavir-cookie-dialog {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    background: #fff;
+    color: #1a1a1a;
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    padding: 24px;
+}
+
+.mahavir-cookie-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #0E3A2F;
+}
+
+.mahavir-cookie-dialog p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mahavir-cookie-option {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #ececec;
+}
+
+.mahavir-cookie-option h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #0E3A2F;
+}
+
+.mahavir-cookie-option p {
+    margin: 0;
+    font-size: 13px;
+    color: #444;
+}
+
+.mahavir-cookie-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex: 0 0 46px;
+}
+
+.mahavir-cookie-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.mahavir-cookie-switch span {
+    position: absolute;
+    inset: 0;
+    background: #cfcfcf;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.mahavir-cookie-switch span:before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.mahavir-cookie-switch input:checked + span {
+    background: #0E3A2F;
+}
+
+.mahavir-cookie-switch input:checked + span:before {
+    transform: translateX(20px);
+}
+
+.mahavir-cookie-switch input:disabled + span {
+    background: #78FAAE;
+    cursor: not-allowed;
+}
+
+.mahavir-cookie-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+body.mahavir-cookie-banner-open {
+    padding-bottom: 120px;
+}
+
+@media (max-width: 767px) {
+    .mahavir-cookie-banner-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mahavir-cookie-banner-actions {
+        justify-content: stretch;
+    }
+
+    .mahavir-cookie-btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    body.mahavir-cookie-banner-open {
+        padding-bottom: 220px;
+    }
+}

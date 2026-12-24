@@ -92,6 +92,7 @@
                             <li><a href="<?php echo base_url(); ?>"><?php echo HOME; ?></a></li>
                             <li><a href="<?php echo base_url(); ?>terms-and-conditions"><?php echo TERMS_AND_CONDITIONS; ?></a></li>
                             <li><a href="<?php echo base_url(); ?>privacy-policy"><?php echo PRIVACY_POLICY; ?></a></li>
+                            <li><a href="#" class="mahavir-cookie-settings-link">Cookie settings</a></li>
                         </ul>
                     </div>
                     <div class="copy-text">
@@ -292,6 +293,7 @@
         </div>
     </div>
     <script src="<?php echo base_url(); ?>public/js/custom.js"></script>
+    <script src="<?php echo base_url(); ?>public/js/utm-source.js"></script>
     
     <?php if($_SESSION['sess_layout_direction'] == 'Left'): ?>
     <script src="<?php echo base_url(); ?>public/js/ltr.js"></script>
@@ -406,7 +408,7 @@
                 $.ajax({
                     url : '<?php echo base_url("contact/save_test_drive"); ?>',
                     type : 'POST',
-                    data : $(this).serialize() + '&model=' + encodeURIComponent(model),
+                    data : $(this).serialize() + '&model=' + encodeURIComponent(model) + '&utm_source=' + encodeURIComponent(window.mahavirUtmSource || ''),
                     dataType : 'json',
 
                     success : function(res){
@@ -490,7 +492,7 @@
                 $.ajax({
                     url : '<?php echo base_url("contact/save_instant_call_req"); ?>',
                     type : 'POST',
-                    data : $(this).serialize(),
+                    data : $(this).serialize() + '&utm_source=' + encodeURIComponent(window.mahavirUtmSource || ''),
                     dataType : 'json',
 
                     success : function(res){
@@ -536,5 +538,6 @@
             text-overflow: ellipsis;
         }
     </style>
+    <?php $this->load->view('view_cookie_consent'); ?>
 </body>
 </html>

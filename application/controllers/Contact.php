@@ -51,6 +51,7 @@ class Contact extends MY_Controller {
 			$email = $this->input->post('email', true);
 			$subject = $this->input->post('subject', true);
 			$message = $this->input->post('message', true);
+			$utm_source = mahavir_get_utm_source();
 
             if(empty($name))
 		    {
@@ -121,7 +122,8 @@ class Contact extends MY_Controller {
 					<b>Phone: </b> '.$phone.'<br><br>
 					<b>Email: </b> '.$email.'<br><br>
 					<b>Subject: </b> '.$subject.'<br><br>
-					<b>Message: </b> '.$message.'</body></html>';
+					<b>Message: </b> '.$message.'<br><br>
+					<b>UTM Source: </b> '.$utm_source.'</body></html>';
 
 				$config = [
 					'protocol' => 'smtp',
@@ -172,6 +174,7 @@ class Contact extends MY_Controller {
 		$mobile     = $this->input->post('mobile');
 		$dealer     = $this->input->post('dealer');
 		$message     = $this->input->post('message');
+		$utm_source  = mahavir_get_utm_source();
 
 		if($model == 'Kodiaq') {
 			$pdf = base_url().'public/uploads/file-61.pdf';
@@ -212,6 +215,10 @@ class Contact extends MY_Controller {
 			'dealer'	 => $dealer,
 			'message'	 => $message
 		];
+		$this->ensure_utm_source_column();
+		if ($this->db->field_exists('utm_source', 'test_drive_enquiries')) {
+			$insert_data['utm_source'] = $utm_source;
+		}
 
 		$this->db->insert('test_drive_enquiries',$insert_data);
 		$this->load->library('email');
@@ -225,7 +232,8 @@ class Contact extends MY_Controller {
 		Name: {$full_name}<br>
 		City: {$city}<br>
 		Email: {$email}<br>
-		Mobile: {$mobile}
+		Mobile: {$mobile}<br>
+		UTM Source: {$utm_source}
 		");
 
 		$this->email->send();
@@ -240,6 +248,7 @@ class Contact extends MY_Controller {
 		$full_name  = $this->input->post('full_name');
 		$email      = $this->input->post('email');
 		$mobile     = $this->input->post('mobile');
+		$utm_source = mahavir_get_utm_source();
 
 		if(empty($full_name) || empty($email) || empty($mobile))
 		{
@@ -264,6 +273,10 @@ class Contact extends MY_Controller {
 			'email'      => $email,
 			'mobile'     => $mobile
 		];
+		$this->ensure_utm_source_column();
+		if ($this->db->field_exists('utm_source', 'test_drive_enquiries')) {
+			$insert_data['utm_source'] = $utm_source;
+		}
 
 		$this->db->insert('test_drive_enquiries',$insert_data);
 		$this->load->library('email');
@@ -275,7 +288,8 @@ class Contact extends MY_Controller {
 		$this->email->message("
 		Name: {$full_name}<br>
 		Email: {$email}<br>
-		Mobile: {$mobile}
+		Mobile: {$mobile}<br>
+		UTM Source: {$utm_source}
 		");
 
 		$this->email->send();
@@ -287,12 +301,20 @@ class Contact extends MY_Controller {
 
 	
 
+	private function ensure_utm_source_column()
+	{
+		if (!$this->db->field_exists('utm_source', 'test_drive_enquiries')) {
+			$this->db->query("ALTER TABLE `test_drive_enquiries` ADD `utm_source` VARCHAR(255) NULL DEFAULT NULL");
+		}
+	}
+
 	public function alter_test_drive_table()
 	{
 		$sql = "
 			ALTER TABLE test_drive_enquiries
 			ADD COLUMN dealer VARCHAR(255) NULL AFTER mobile,
-			ADD COLUMN message TEXT NULL AFTER dealer
+			ADD COLUMN message TEXT NULL AFTER dealer,
+			ADD COLUMN utm_source VARCHAR(255) NULL AFTER message
 		";
 
 		if($this->db->query($sql))
